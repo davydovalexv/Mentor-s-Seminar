@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: calc-config
+  namespace: final
+data:
+  APP_NAME: "calc-final"
+  CALC_PRECISION: "2"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: calc-app
+  namespace: final
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: calc-app
+  template:
+    metadata:
+      labels:
+        app: calc-app
+    spec:
+      containers:
+        - name: calc-app
+          image: calc-app:v2
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: calc-config

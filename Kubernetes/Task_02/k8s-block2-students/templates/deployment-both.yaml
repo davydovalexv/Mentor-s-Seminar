@@ -1,0 +1,38 @@
+# Deployment с ConfigMap (envFrom) и Secret (отдельные ключи) сразу.
+# Задание 7, шаг 4: deployment-secret.yaml не подключает calc-config,
+# поэтому APP_NAME возвращается к умолчанию из кода.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: calc-app
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: calc-app
+  template:
+    metadata:
+      labels:
+        app: calc-app
+    spec:
+      containers:
+        - name: calc-app
+          image: calc-app:v2
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: calc-config
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: password
