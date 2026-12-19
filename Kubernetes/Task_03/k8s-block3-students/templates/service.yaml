@@ -1,0 +1,21 @@
+# ============================================================
+# Шаблон к заданию 5. Service — тип ClusterIP
+# ------------------------------------------------------------
+# Нужен, чтобы видеть endpoints: readiness-проба управляет тем,
+# чьи IP попадают в этот список.
+# ============================================================
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: calc-service
+  namespace: demo
+
+spec:
+  type: ClusterIP
+  selector:
+    app: calc-app
+  ports:
+    - port: 80
+      targetPort: 5000
